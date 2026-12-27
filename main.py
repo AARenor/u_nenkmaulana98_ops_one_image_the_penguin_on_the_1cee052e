@@ -444,6 +444,12 @@ def draw_lighthouse(cv):
         cv.rect(px, top_y - 28, px + 3, top_y - 5, LH_METAL)
     cv.rect(bx - top_w - 12, top_y - 30, bx + top_w + 12, top_y - 26, LH_METAL_HI)
 
+    # Tight bright halo behind the lamp glass, leaving the frame readable
+    for i in range(20):
+        r = 36 - i * 1.5
+        t = 0.08 + i * 0.045
+        cv.circle(bx, LH_LAMP_CY, r, mix(LAMP_GLOW, LAMP_CORE, min(1.0, t)))
+
     # Lamp room: dark frame with glowing glass panes
     lamp_y = LH_LAMP_Y
     lamp_bot = top_y - 5
@@ -467,12 +473,6 @@ def draw_lighthouse(cv):
              (bx, lamp_y - 30)], LH_RED_HI)
     cv.circle(bx, lamp_y - 34, 4, LH_METAL_HI)
     cv.line(bx, lamp_y - 34, bx, lamp_y - 48, 2, LH_METAL)
-
-    # Tight bright halo right at the lamp glass (smooth)
-    for i in range(20):
-        r = 36 - i * 1.5
-        t = 0.08 + i * 0.045
-        cv.circle(bx, LH_LAMP_CY, r, mix(LAMP_GLOW, LAMP_CORE, min(1.0, t)))
 
 
 def draw_stool(cv):
